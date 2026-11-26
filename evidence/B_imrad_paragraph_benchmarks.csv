@@ -1,0 +1,12 @@
+﻿manuscript,section,paragraph_count,mean_paragraph_words,median_paragraph_words,min_paragraph_words,max_paragraph_words,mean_sentences_per_paragraph,median_sentences_per_paragraph
+Benchmark_DOCX_01,Introduction,5,180.0,212,98,249,5.4,6
+Benchmark_DOCX_01,Methods,12,128.2,148,45,230,4.7,6
+Benchmark_DOCX_01,Results,12,77.0,75,34,144,2.7,2
+Benchmark_DOCX_01,Discussion,8,215.8,233,35,471,6.9,8
+Benchmark_DOCX_01,Conclusion,3,69.7,47,26,136,4.0,5
+Benchmark_DOCX_02,Abstract,1,281.0,281,281,281,9.0,9
+Benchmark_DOCX_02,Introduction,4,225.2,180,139,408,6.0,5
+Benchmark_DOCX_02,Methods,23,99.0,80,27,403,3.9,3
+Benchmark_DOCX_02,Results,4,132.5,142,115,153,5.5,6
+Benchmark_DOCX_02,Discussion,7,210.4,221,103,306,6.7,6
+Benchmark_DOCX_02,Conclusion,1,164.0,164,164,164,5.0,5

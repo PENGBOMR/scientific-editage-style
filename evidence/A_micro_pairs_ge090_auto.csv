@@ -1,0 +1,37 @@
+﻿file,paragraph,subseq,old,new,orig_words,edit_words,categories,similarity
+Synthetic_S01.docx,4,1,Field observations spanned 2001-2022 across six temperate watersheds.,Field observations spanned 2001–2022 across six temperate watersheds.,8,8,PUNCTUATION_DASH_SPACE,0.985
+Synthetic_S01.docx,7,1,Mineral cores were sampled at 0-30 cm depth increments.,Mineral cores were sampled at 0–30 cm depth increments.,9,9,PUNCTUATION_DASH_SPACE,0.982
+Synthetic_S01.docx,15,1,Precipitation varied across study area during winter.,Precipitation varied across the study area during winter.,7,8,ARTICLE,0.941
+Synthetic_S01.docx,24,1,Seasonal variations of dissolved oxygen were recorded in all streams.,Seasonal variations in dissolved oxygen were recorded in all streams.,10,10,PREPOSITION,0.970
+Synthetic_S01.docx,27,1,Nitrate losses were higher compared to unfertilized plots.,Nitrate losses were higher compared with unfertilized plots.,8,8,PREPOSITION,0.946
+Synthetic_S01.docx,31,1,Both runoff depth and sediment yield was measured continuously.,Both runoff depth and sediment yield were measured continuously.,9,9,AGREEMENT_NUMBER,0.944
+Synthetic_S01.docx,38,1,"In this study, we investigates drought recovery across 18 forest stands.","In this study, we investigated drought recovery across 18 forest stands.",11,11,TENSE_VOICE,0.978
+Synthetic_S01.docx,41,1,Figure 3 showed the seasonal trajectory of sap flux.,Figure 3 shows the seasonal trajectory of sap flux.,9,9,TENSE_VOICE,0.960
+Synthetic_S01.docx,51,1,The results showed that respiration increased by 18% under warming.,Respiration increased by 18% under warming.,10,6,DEADWOOD_DELETE,0.785
+Synthetic_S01.docx,55,1,We utilized a linear mixed-effects model to test treatment responses.,We used a linear mixed-effects model to test treatment responses.,10,10,LEXICAL_PRECISION,0.938
+Synthetic_S01.docx,61,1,"Topsoil carbon rose, while subsoil carbon remained stable.","Topsoil carbon rose, whereas subsoil carbon remained stable.",8,8,LEXICAL_PRECISION,0.912
+Synthetic_S01.docx,65,1,We harvested aboveground biomass and belowground biomass at peak growth.,We harvested aboveground and belowground biomass at peak growth.,10,9,LOCAL_SYNTAX_REFINEMENT,0.937
+Synthetic_S01.docx,69,1,"Canopy height increased, however, basal area changed little.","Canopy height increased; however, basal area changed little.",8,8,CLAUSE_JUNCTION_SPLIT,0.983
+Synthetic_S01.docx,73,1,Forest topsoil carbon density was higher than grassland under similar rainfall.,Forest topsoil carbon density was higher than that in grasslands under similar rainfall.,11,13,COMPARISON_ALIGNMENT,0.922
+Synthetic_S01.docx,77,1,Long-term towers are needed for an accurate assessment of regional carbon balance.,Long-term towers are needed to accurately assess regional carbon balance.,12,10,NOMINALIZATION_TO_VERB,0.865
+Synthetic_S02.docx,5,1,"Fluxes varied with temperature, moisture and salinity across coastal sites.","Fluxes varied with temperature, moisture, and salinity across coastal sites.",10,10,PUNCTUATION_DASH_SPACE,0.993
+Synthetic_S02.docx,18,1,We trained random forest model to predict stream nitrate.,We trained a random forest model to predict stream nitrate.,9,10,ARTICLE,0.982
+Synthetic_S02.docx,25,1,Alpine meadows were different than lowland pastures in root traits.,Alpine meadows were different from lowland pastures in root traits.,10,10,PREPOSITION,0.938
+Synthetic_S02.docx,29,1,Leaf nitrogen was positively correlated to photosynthetic capacity.,Leaf nitrogen was positively correlated with photosynthetic capacity.,8,8,PREPOSITION,0.937
+Synthetic_S02.docx,32,1,The distribution of nitrate concentrations are strongly skewed.,The distribution of nitrate concentrations is strongly skewed.,8,8,AGREEMENT_NUMBER,0.950
+Synthetic_S02.docx,43,1,Extending this network require multi-year winter sensors.,Extending this network would require multi-year winter sensors.,7,8,TENSE_VOICE,0.942
+Synthetic_S02.docx,50,1,Cores were sieved in order to remove coarse roots.,Cores were sieved to remove coarse roots.,9,7,DEADWOOD_DELETE,0.899
+Synthetic_S02.docx,57,1,Maps were projected with the help of open-source geospatial tools.,Maps were projected using open-source geospatial tools.,10,7,LEXICAL_PRECISION,0.838
+Synthetic_S02.docx,60,1,Field campaigns were carried out across three consecutive summers.,Field campaigns were conducted across three consecutive summers.,9,8,LEXICAL_PRECISION,0.905
+Synthetic_S02.docx,63,1,"Clay soils retained water; on the contrary, sandy soils drained rapidly.","Clay soils retained water; in contrast, sandy soils drained rapidly.",11,10,LEXICAL_PRECISION,0.905
+Synthetic_S02.docx,66,1,Severe frost damage only occurred in exposed ridge plots.,Severe frost damage occurred only in exposed ridge plots.,9,9,LOCAL_SYNTAX_REFINEMENT,0.911
+Synthetic_S02.docx,70,1,"Dense mulch intercepted rainfall, preventing runoff on steep slopes.",Dense mulch intercepted rainfall. This cover prevents runoff on steep slopes.,9,11,CLAUSE_JUNCTION_SPLIT,0.879
+Synthetic_S02.docx,74,1,Our nitrogen fluxes were lower compared with previous studies in boreal basins.,Our nitrogen fluxes were lower compared with those of previous studies in boreal basins.,12,14,COMPARISON_ALIGNMENT,0.945
+Synthetic_S02.docx,78,1,We performed an evaluation of model sensitivity across five elevation bands.,We evaluated model sensitivity across five elevation bands.,11,8,NOMINALIZATION_TO_VERB,0.831
+Synthetic_S03.docx,12,1,Two strongly-correlated predictors were screened before fitting.,Two strongly correlated predictors were screened before fitting.,7,8,PUNCTUATION_DASH_SPACE,0.984
+Synthetic_S03.docx,24,1,Fine roots respond with drought within two weeks.,Fine roots respond to drought within two weeks.,8,8,PREPOSITION,0.936
+Synthetic_S03.docx,31,1,All statistical analysis were performed in R 4.3.,All statistical analyses were performed in R 4.3.,8,8,AGREEMENT_NUMBER,0.979
+Synthetic_S03.docx,49,1,Stream gauges operated during the period of 2005–2020 without interruption.,Stream gauges operated from 2005 to 2020 without interruption.,10,9,DEADWOOD_DELETE,0.855
+Synthetic_S03.docx,56,1,Uptake slowed due to the fact that stomata closed at midday.,Uptake slowed because stomata closed at midday.,11,7,LEXICAL_PRECISION,0.796
+Synthetic_S03.docx,77,1,Summer groundwater depth exhibited a declining trend across all monitored wells.,Summer groundwater depth declined across all monitored wells.,11,8,NOMINALIZATION_TO_VERB,0.818
+Synthetic_S04.docx,38,1,Modeled and observed fluxes diverged. This suggests a missing winter process.,Modeled and observed fluxes diverged. This mismatch suggests a missing winter process.,11,12,CLAUSE_JUNCTION_SPLIT,0.943

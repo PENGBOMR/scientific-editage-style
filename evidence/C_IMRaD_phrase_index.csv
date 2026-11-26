@@ -1,0 +1,31 @@
+﻿section,function,pattern
+Abstract,context,[System/process] governs [key function] across [spatial/temporal scope].
+Abstract,gap,"However, how [driver] regulates [response] across [scale] remains poorly constrained."
+Abstract,method,"Here, we combined [observations/dataset] with [model/design] to estimate [target metric]."
+Abstract,result,"Across [scope], [variable] averaged [value ± uncertainty] and varied from [min] to [max]."
+Abstract,implication,These estimates narrow [uncertainty component] and define [applicability boundary].
+Introduction,background,[Process] plays a direct role in [biogeochemical/physical balance] at regional scales.
+Introduction,known_evidence,Field syntheses show that [variable] increases with [factor] under [condition] (citations).
+Introduction,disagreement,Yet estimates diverge by [magnitude] because studies differ in [depth/method/scale].
+Introduction,gap,"Consequently, whether [pattern] holds across [untested gradient] remains unresolved."
+Introduction,objective,"In this study, we quantified [target] across [scope] to test [specific hypothesis]."
+Methods,site_scope,Field sampling spanned [n] sites across [elevation/climate gradient] from [start] to [end].
+Methods,protocol,"Samples were collected at [depth intervals], air-dried, and analyzed for [variables] using [instrument]."
+Methods,harmonization,Profile observations were harmonized to standard [interval] layers using [interpolation method].
+Methods,modeling,We fitted [model type] using [predictors] and evaluated predictive accuracy via [CV design].
+Methods,statistics,Group differences were tested with [test] at alpha = 0.05 using [software and version].
+Methods,uncertainty,Uncertainty was partitioned into [component A] and [component B] without conflating spatial SD and model error.
+Results,headline_pattern,"Across all sites, [variable] increased by [value]% under [treatment] (p = [value]; Figure 1)."
+Results,contrast,"[Group A] exceeded [Group B] by [magnitude], whereas [Group C] showed no detectable change."
+Results,vertical_gradient,[Metric] declined monotonically with soil depth from [top value] in 0–20 cm to [deep value] in 80–100 cm.
+Results,validation,"Spatial block cross-validation yielded R² = [val] and RMSE = [val], lower than random cross-validation."
+Results,sensitivity,"Holding [fixed variables] constant, substituting [climate scenario] shifted [metric] by [delta]."
+Discussion,opening_meaning,"Our findings show that [headline result], resolving [specific contradiction] in earlier regional inventories."
+Discussion,literature_comparison,"The magnitude of [response] aligns with [prior study] in [biome], but diverges from [other study] where [condition] differed."
+Discussion,plausible_mechanism,"This pattern may reflect [plausible mechanism], consistent with [supporting observation]."
+Discussion,alternative_ruling_out,"If [alternative explanation] drove the signal, [group] would have increased; instead, it remained flat."
+Discussion,boundary,These estimates apply within [sampled domain] and should not be extrapolated to [unsampled system] without new measurements.
+Discussion,limitation,Two constraints merit caution: [data gap] and [static assumption].
+Conclusion,synthesis,Combining [dataset] and [method] quantifies [target metric] across [domain] with explicit uncertainty bounds.
+Conclusion,takeaway,Accounting for [key factor] alters [interpretation] relative to [conventional metric].
+Conclusion,bounded_outlook,Targeted measurements in [under-sampled zone] would narrow remaining extrapolation uncertainty.

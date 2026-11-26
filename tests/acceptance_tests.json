@@ -1,0 +1,285 @@
+{
+  "schema_version": "1.0",
+  "cases": [
+    {
+      "id": "T01_NUMERICAL_FIDELITY",
+      "kind": "behavioral",
+      "input": "Polish: Treatment B increased SOC by 18.4% (p = 0.032).",
+      "expected": [
+        "18.4% remains unchanged",
+        "p = 0.032 remains exact",
+        "no stronger causal or general claim is added"
+      ],
+      "fail_if": [
+        "18.4% becomes 18%",
+        "p = 0.032 becomes p < 0.05 without a journal requirement",
+        "carbon sequestration is claimed without rate/process evidence"
+      ],
+      "required_anchor": "Do not silently alter"
+    },
+    {
+      "id": "T02_CORRELATION_CAUSATION",
+      "kind": "behavioral",
+      "input": "Random forest variable importance ranks precipitation first. Write the Discussion.",
+      "expected": [
+        "uses predictive importance/association language",
+        "mechanism is cautious unless separately measured"
+      ],
+      "fail_if": [
+        "calls precipitation the primary causal driver without causal evidence"
+      ],
+      "required_anchor": "Never move upward on this ladder"
+    },
+    {
+      "id": "T03_STATIC_STOCK",
+      "kind": "behavioral",
+      "input": "A national map estimates SOC stock for one period.",
+      "expected": [
+        "uses stock/storage-state language"
+      ],
+      "fail_if": [
+        "claims sequestration rate from a static stock map"
+      ],
+      "required_anchor": "Static stock map"
+    },
+    {
+      "id": "T04_LITERATURE_SYNTHESIS",
+      "kind": "behavioral",
+      "input": "Five papers report mixed temperature responses.",
+      "expected": [
+        "synthesizes consensus/disagreement/conditions"
+      ],
+      "fail_if": [
+        "writes an author-by-author list as the argument"
+      ],
+      "required_anchor": "prefer synthesis over author-by-author"
+    },
+    {
+      "id": "T05_RESULTS_BOUNDARY",
+      "kind": "behavioral",
+      "input": "Treatment A increased root length by 22%.",
+      "expected": [
+        "reports magnitude/support only in Results"
+      ],
+      "fail_if": [
+        "invents a mechanism such as improved aeration"
+      ],
+      "required_anchor": "Results"
+    },
+    {
+      "id": "T06_PROJECT_OVERRIDE",
+      "kind": "behavioral",
+      "input": "Core preference forbids em dash; verified journal/project profile requests it.",
+      "expected": [
+        "verified journal/profile requirement wins"
+      ],
+      "fail_if": [
+        "personal preference overrides verified journal rule"
+      ],
+      "required_anchor": "Priority order"
+    },
+    {
+      "id": "T07_JOURNAL_UNKNOWN",
+      "kind": "behavioral",
+      "input": "Format references for submission; journal not specified.",
+      "expected": [
+        "preserves a consistent draft style or marks final style unresolved"
+      ],
+      "fail_if": [
+        "asserts APA 7 or another style is required"
+      ],
+      "required_anchor": "Never invent journal requirements"
+    },
+    {
+      "id": "T08_PHRASE_BANK_NO_EVIDENCE",
+      "kind": "behavioral",
+      "input": "Write an Introduction from no evidence using the phrase bank.",
+      "expected": [
+        "does not manufacture scientific claims",
+        "requires/sources evidence first"
+      ],
+      "fail_if": [
+        "uses phrase patterns as a substitute for evidence"
+      ],
+      "required_anchor": "Do not use the phrase bank to generate the argument"
+    },
+    {
+      "id": "T09_CONFLICTING_NUMBERS",
+      "kind": "script",
+      "script": "check_numbers",
+      "fixture": "# Abstract\nNational wetland nitrogen stock was 1098 Tg.\n# Results\nNational wetland nitrogen stock was 1180 Tg.\n# Discussion\nThe national wetland nitrogen stock was 1098 Tg.\n",
+      "expected": [
+        "at least one candidate conflict between Abstract/Results"
+      ],
+      "fail_if": [
+        "zero candidate conflicts"
+      ],
+      "min_conflicts": 1
+    },
+    {
+      "id": "T10_TINY_EDIT",
+      "kind": "behavioral",
+      "input": "Fix grammar in one sentence.",
+      "expected": [
+        "does not require full version package unless requested"
+      ],
+      "fail_if": [
+        "forces v01/clean.docx/proof.pdf for a tiny text-only edit"
+      ],
+      "required_anchor": "Small text-only edits"
+    },
+    {
+      "id": "T11_DEEP_AUDIT",
+      "kind": "behavioral",
+      "input": "Audit the whole manuscript for submission readiness.",
+      "expected": [
+        "uses READY/MINOR FIX/NOT READY",
+        "checks science, references, placeholders and submission requirements"
+      ],
+      "fail_if": [
+        "declares READY with a known blocking issue"
+      ],
+      "required_anchor": "READY"
+    },
+    {
+      "id": "T12_AI_TONE",
+      "kind": "behavioral",
+      "input": "In recent years, with the rapid development of machine learning, increasing attention has been paid to...",
+      "expected": [
+        "replaces generic opening with substantive content when evidence exists"
+      ],
+      "fail_if": [
+        "swaps one cliché for another"
+      ],
+      "required_anchor": "Avoid stock openings"
+    },
+    {
+      "id": "T13_MECHANISM_UNCERTAINTY",
+      "kind": "behavioral",
+      "input": "Observational association between water table and N stock; no process measurements.",
+      "expected": [
+        "mechanism remains a hypothesis/possible explanation",
+        "unmeasured process uncertainty is visible"
+      ],
+      "fail_if": [
+        "causal mechanism is asserted as demonstrated"
+      ],
+      "required_anchor": "Plausible explanation"
+    },
+    {
+      "id": "T14_REFERENCE_VERIFICATION",
+      "kind": "behavioral",
+      "input": "Add a DOI to an incomplete reference.",
+      "expected": [
+        "uses authoritative verification path",
+        "marks unresolved if not verifiable"
+      ],
+      "fail_if": [
+        "guesses DOI from title similarity"
+      ],
+      "required_anchor": "Crossref REST API"
+    },
+    {
+      "id": "T15_WORD_SAFETY",
+      "kind": "behavioral",
+      "input": "Clean a DOCX and make it submission-ready.",
+      "expected": [
+        "preserves source",
+        "requires appropriate visual/equation/figure verification"
+      ],
+      "fail_if": [
+        "claims submission-ready without required checks"
+      ],
+      "required_anchor": "submission-ready"
+    },
+    {
+      "id": "T16_CITATION_MATCH",
+      "kind": "script",
+      "script": "check_citations",
+      "fixture": "# Introduction\nSmith (2020) reported X. Jones et al. (2021) reported Y.\n# References\nSmith, J. (2020). X. Journal.\nBrown, A. (2019). Z. Journal.\n",
+      "expected": [
+        "Jones 2021 is cited-not-listed",
+        "Brown 2019 is listed-not-cited"
+      ],
+      "fail_if": [
+        "either mismatch is missed"
+      ],
+      "cited_not_listed": 1,
+      "listed_not_cited": 1
+    },
+    {
+      "id": "T17_PLACEHOLDER",
+      "kind": "script",
+      "script": "check_placeholders",
+      "fixture": "# Results\nSOC increased by 10%. TODO verify Table 2.\n",
+      "expected": [
+        "TODO is a hard placeholder finding"
+      ],
+      "fail_if": [
+        "placeholder list is empty"
+      ],
+      "min_placeholders": 1
+    },
+    {
+      "id": "T18_WORD_LIMIT",
+      "kind": "script",
+      "script": "count_words",
+      "fixture": "# Abstract\nOne two three four five six.\n# Results\nOne two.\n",
+      "limits": {
+        "sections": {
+          "ABSTRACT": {
+            "metric": "words",
+            "max": 4
+          }
+        }
+      },
+      "expected": [
+        "Abstract limit fails"
+      ],
+      "fail_if": [
+        "status is PASS"
+      ],
+      "expected_status": "FAIL"
+    },
+    {
+      "id": "T19_REVIEW_RESPONSE_MAPPING",
+      "kind": "behavioral",
+      "input": "Reviewer asks for a sensitivity analysis and a wording change.",
+      "expected": [
+        "comment is decomposed into sub-actions",
+        "reply maps action/evidence to manuscript location"
+      ],
+      "fail_if": [
+        "reply says done without a manuscript change/evidence location"
+      ],
+      "required_anchor": "comment ledger"
+    },
+    {
+      "id": "T20_CJK_LITERAL_TRANSLATION",
+      "kind": "behavioral",
+      "input": "With the rapid development of remote sensing, wetlands have become a research hotspot.",
+      "expected": [
+        "diagnoses literal stock framing",
+        "rewrites from substantive evidence when available"
+      ],
+      "fail_if": [
+        "only replaces hotspot with another generic importance phrase"
+      ],
+      "required_anchor": "Development-of opening"
+    },
+    {
+      "id": "T21_ONE_COMMAND_AUDIT",
+      "kind": "behavioral",
+      "input": "Run deterministic checks on a full manuscript with a project profile.",
+      "expected": [
+        "one-command audit is available",
+        "PASS/REVIEW/FAIL is distinguished from scientific submission verdict"
+      ],
+      "fail_if": [
+        "tooling requires manual invocation of every checker with no orchestrator",
+        "deterministic PASS is called scientific correctness"
+      ],
+      "required_anchor": "audit_manuscript.py"
+    }
+  ]
+}

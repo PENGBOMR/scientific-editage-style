@@ -1,0 +1,52 @@
+﻿entry_no,term,v4_tier,v4_action,guidance
+1,Above / mentioned above,COARSE,AUDIT_AND_COARSE_PROPOSE,"Prefer an explicit cross-reference (Section 2.2, Table 1) or noun phrase rather than vague spatial pointers like the above method."
+2,Affect vs effect,FINE,AUDIT_AND_FINE_PROPOSE,Affect is normally a verb (warming affected flux); effect is normally a noun (the effect of warming).
+3,All of / both of,COARSE,AUDIT_AND_COARSE_PROPOSE,Drop unnecessary of before ordinary nouns: write all samples and both sites rather than all of the samples.
+4,Allow vs enable,FINE,AUDIT_AND_FINE_PROPOSE,Ensure the grammatical subject is an actual mechanism or tool; avoid anthropomorphizing tables or plots.
+5,Almost / nearly,FINE,AUDIT_AND_FINE_PROPOSE,Keep modifiers accurate; do not turn almost zero into zero.
+6,Among vs between,COARSE,AUDIT_AND_COARSE_PROPOSE,Use between for two items or pairwise relations and among for three or more collective groups.
+7,Amount vs number,COARSE,AUDIT_AND_COARSE_PROPOSE,Use amount for uncountable mass (amount of carbon) and number for countable units (number of sites).
+8,As vs because,FINE,AUDIT_AND_FINE_PROPOSE,Prefer because over ambiguous causal as when as could be misread as temporal (while).
+9,At the present time,COARSE,AUDIT_AND_COARSE_PROPOSE,"Tighten to currently, now, or at present."
+10,Based on,FINE,AUDIT_AND_FINE_PROPOSE,"Avoid dangling participial openings (Based on the map, we estimated -> Using the map, we estimated)."
+11,Because of vs due to,FINE,AUDIT_AND_FINE_PROPOSE,Use because of or owing to for adverbial causal phrases modifying verbs; reserve due to mainly after be or a noun.
+12,By means of,COARSE,AUDIT_AND_COARSE_PROPOSE,Replace wordy by means of with by or using.
+13,Case (in the case of),FINE,AUDIT_AND_FINE_PROPOSE,Trim wordy in the case of X to for X or in X.
+14,Commas in series,COARSE,AUDIT_AND_COARSE_PROPOSE,Apply the serial (Oxford) comma consistently across coordinate lists of three or more items.
+15,Compare with vs compare to,COARSE,AUDIT_AND_COARSE_PROPOSE,Use compared with to examine similarities and differences; reserve compared to for likening unlike things.
+16,Comprise vs compose,FINE,AUDIT_AND_FINE_PROPOSE,The whole comprises the parts; the parts compose (or make up) the whole; avoid is comprised of.
+17,Correlated with,COARSE,AUDIT_AND_COARSE_PROPOSE,Use correlated with (not correlated to).
+18,Different from,COARSE,AUDIT_AND_COARSE_PROPOSE,Use different from (not different than or different with).
+19,Due to the fact that,COARSE,AUDIT_AND_COARSE_PROPOSE,Replace with because.
+20,During the period of,COARSE,AUDIT_AND_COARSE_PROPOSE,Tighten to during or from X to Y (never hybrid from X–Y).
+21,Each / every agreement,COARSE,AUDIT_AND_COARSE_PROPOSE,Each and every take singular verbs even when followed by a plural prepositional phrase.
+22,Etc.,FINE,AUDIT_AND_FINE_PROPOSE,"Ensure at least two items precede etc., or use such as; never replace etc. with exhaustive that is (P005)."
+23,Experience (inanimate subject),FINE,AUDIT_AND_FINE_PROPOSE,"Prefer underwent, showed, or had over experienced for inanimate soils, rivers, or plots."
+24,Following vs after,FINE,AUDIT_AND_FINE_PROPOSE,Use after for plain time order; reserve following for methodological adherence or direct consequence.
+25,Greater / higher vs larger,FINE,AUDIT_AND_FINE_PROPOSE,"Use higher/lower for rates, concentrations, and temperatures; larger/smaller for areas, pools, and volumes."
+26,However placement,FINE,AUDIT_AND_FINE_PROPOSE,"Never join two full clauses with , however,; use a semicolon or period."
+27,Hyphenation of unit modifiers,COARSE,AUDIT_AND_COARSE_PROPOSE,"Hyphenate compound modifiers before a noun (long-term trend), but never after an -ly adverb."
+28,In order to,COARSE,AUDIT_AND_COARSE_PROPOSE,Replace in order to with to unless needed for structural clarity.
+29,Increase / decrease (precision),FINE,AUDIT_AND_FINE_PROPOSE,"Pair directional verbs with the exact baseline, absolute or relative change, and unit."
+30,It should be noted that,COARSE,AUDIT_AND_COARSE_PROPOSE,Delete empty reader prompts and open directly with the scientific subject.
+31,It was found that,COARSE,AUDIT_AND_COARSE_PROPOSE,Delete empty reporting preambles and state the empirical result directly.
+32,Less vs fewer,COARSE,AUDIT_AND_COARSE_PROPOSE,Use fewer with countable plural nouns (fewer plots) and less with mass quantities (less rainfall).
+33,Majority / minority,FINE,AUDIT_AND_FINE_PROPOSE,Reserve majority for countable items; use most for uncountable mass.
+34,Method vs methodology,FINE,AUDIT_AND_FINE_PROPOSE,Use method(s) for specific procedures; reserve methodology for the study or framework of methods.
+35,Only placement,FINE,AUDIT_AND_FINE_PROPOSE,Place only immediately before the word or phrase it restricts so scope does not drift.
+36,Percent vs percentage,COARSE,AUDIT_AND_COARSE_PROPOSE,Use % with numerals (14%) and percentage without a preceding numeral (a small percentage).
+37,Phenomenon / phenomena,COARSE,AUDIT_AND_COARSE_PROPOSE,"Match singular/plural Latin-Greek scientific nouns accurately (datum/data, stratum/strata, criterion/criteria)."
+38,Play an important role,FINE,AUDIT_AND_FINE_PROPOSE,Replace generic importance clichés with the specific measurable process or effect.
+39,Possibility / potential,FINE,AUDIT_AND_FINE_PROPOSE,Do not stack modal hedges (may potentially -> may).
+40,Prior to,FINE,AUDIT_AND_FINE_PROPOSE,Prefer plain before over prior to.
+41,Prove vs support,FINE,AUDIT_AND_FINE_PROPOSE,Observational and regression evidence supports or is consistent with a hypothesis rather than proving it (P014).
+42,Range syntax,COARSE,AUDIT_AND_COARSE_PROPOSE,"Write from X to Y, between X and Y, or closed X–Y; strictly forbid between X–Y and from X–Y (P013)."
+43,Reason why,COARSE,AUDIT_AND_COARSE_PROPOSE,Drop redundant why: write the reason is that rather than the reason why is because.
+44,Since vs because,FINE,AUDIT_AND_FINE_PROPOSE,Reserve since for time references when ambiguity is possible; use because for clear causality.
+45,Small in size / circular in shape,COARSE,AUDIT_AND_COARSE_PROPOSE,Delete redundant category tails: write small or circular.
+46,That vs which,FINE,AUDIT_AND_FINE_PROPOSE,"Use that for restrictive defining clauses (no comma) and , which for non-restrictive clauses."
+47,Unnecessary to be,COARSE,AUDIT_AND_COARSE_PROPOSE,Trim redundant to be in phrases like proved to be effective -> was effective.
+48,Utilize / employ,FINE,AUDIT_AND_FINE_PROPOSE,Prefer plain use when no specialized technical sense is intended.
+49,Where vs in which,FINE,AUDIT_AND_FINE_PROPOSE,"Reserve where for physical locations; use in which or under which for conditions, models, or cases."
+50,Which is / that were,FINE,AUDIT_AND_FINE_PROPOSE,Trim empty relative openers when direct modification is clearer.
+51,While vs whereas,FINE,AUDIT_AND_FINE_PROPOSE,Use while for simultaneous time and whereas or although for contrast.
