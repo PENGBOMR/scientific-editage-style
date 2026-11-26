@@ -1,0 +1,14 @@
+﻿file,tracked_insertions,tracked_deletions,changed_paragraphs,paired_sentences,cleaned_atomic_word_edits,quarantined_atomic_edits,editor_comments,role
+Corpus_B01.docx,0,0,0,0,0,0,0,reclassified_to_B_human_benchmark_docx
+Corpus_A01.docx,677,683,50,171,798,2,25,tracked_pure_editage
+Corpus_A02.docx,592,630,63,176,674,5,19,tracked_pure_editage
+Corpus_A03.docx,516,484,49,150,669,1,46,tracked_pure_editage
+Corpus_A04.docx,381,320,39,151,465,2,17,tracked_pure_editage
+Corpus_A05.docx,393,384,60,146,466,0,7,tracked_pure_editage
+Corpus_A06.docx,1200,964,50,184,886,7,53,tracked_pure_editage
+Corpus_B02.docx,0,0,0,0,0,0,0,reclassified_to_B_human_benchmark_docx
+Corpus_A07.docx,929,581,58,140,751,1,76,tracked_pure_editage
+Corpus_A08.docx,1603,1332,126,333,0,1571,58,tracked_mixed_editage_codex_isolated
+Corpus_A09.docx,412,408,59,157,514,1,73,tracked_pure_editage
+Corpus_A10.docx,1257,1075,85,308,959,1,34,tracked_pure_editage
+Corpus_A11.docx,745,781,56,159,825,1,41,tracked_pure_editage

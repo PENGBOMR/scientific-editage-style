@@ -1,0 +1,71 @@
+﻿file,para_index,tier,operation,word_before,word_after,deleted_raw,inserted_raw,left_context,right_context,word_before_len,word_after_len,note
+Synthetic_S01.docx,4,COARSE,PUNCTUATION_DASH_SPACE,2001-2022,2001–2022,2001-2022,2001–2022,Field observations spanned , across six temperate watersheds.,1,1,Closed year range uses en dash
+Synthetic_S01.docx,7,COARSE,PUNCTUATION_DASH_SPACE,0-30 cm,0–30 cm,0-30 cm,0–30 cm,Mineral cores were sampled at , depth increments.,2,2,Closed numeric range uses en dash
+Synthetic_S01.docx,11,COARSE,PUNCTUATION_DASH_SPACE,plant-soil,plant–soil,plant-soil,plant–soil,Warming altered , nitrogen feedback loops.,1,1,Equal-weight concept pair uses en dash
+Synthetic_S02.docx,5,COARSE,PUNCTUATION_DASH_SPACE,"temperature, moisture and salinity","temperature, moisture, and salinity",moisture and,"moisture, and",Fluxes varied with , across sites.,4,4,Oxford comma in 3-item series
+Synthetic_S02.docx,9,COARSE,PUNCTUATION_DASH_SPACE,-12.4%,−12.4%,-12.4%,−12.4%,Mean runoff shifted by , during dry summers.,1,1,True minus sign for negative value
+Synthetic_S02.docx,14,COARSE,PUNCTUATION_DASH_SPACE,15cm,15 cm,15cm,15 cm,Sensors were buried at , below the litter layer.,1,2,Single space between value and unit
+Synthetic_S03.docx,6,COARSE,PUNCTUATION_DASH_SPACE,45%~68%,45–68%,45%~68%,45–68%,Canopy cover ranged from , in secondary stands.,1,1,Replace tilde range with en dash
+Synthetic_S03.docx,12,COARSE,PUNCTUATION_DASH_SPACE,strongly-correlated,strongly correlated,strongly-correlated,strongly correlated,Two , predictors were screened.,1,2,No hyphen after -ly adverb
+Synthetic_S01.docx,15,COARSE,ARTICLE,study area,the study area,,the,Precipitation varied across , during winter.,2,3,Definite article before specific area
+Synthetic_S01.docx,19,COARSE,ARTICLE,the soil organic matter,soil organic matter,the,,Microbial activity depends on , availability.,4,3,Drop unnecessary definite article before uncountable mass noun
+Synthetic_S02.docx,18,COARSE,ARTICLE,random forest model,a random forest model,,a,We trained , to predict stream nitrate.,3,4,Indefinite article at first singular mention
+Synthetic_S02.docx,22,COARSE,ARTICLE,the key factor,a key factor,the,a,Soil texture is , controlling drainage.,3,3,Use indefinite article when not unique
+Synthetic_S03.docx,16,COARSE,ARTICLE,upper horizon,the upper horizon,,the,Root biomass peaked in , of each profile.,2,3,Definite article before specified horizon
+Synthetic_S03.docx,21,COARSE,ARTICLE,the Figure 2,Figure 2,the,,As shown in ,", discharge increased after storms.",3,2,Omit article before numbered figure
+Synthetic_S01.docx,24,COARSE,PREPOSITION,variations of,variations in,of,in,Seasonal , dissolved oxygen were recorded.,2,2,Standard collocation: variations in
+Synthetic_S01.docx,27,COARSE,PREPOSITION,compared to,compared with,to,with,Nitrate losses were higher , unfertilized plots.,2,2,Use compared with for quantitative contrast
+Synthetic_S02.docx,25,COARSE,PREPOSITION,different than,different from,than,from,Alpine meadows were , lowland pastures.,2,2,Standard collocation: different from
+Synthetic_S02.docx,29,COARSE,PREPOSITION,correlated to,correlated with,to,with,Leaf nitrogen was positively , photosynthetic capacity.,2,2,Standard collocation: correlated with
+Synthetic_S03.docx,24,COARSE,PREPOSITION,respond with,respond to,with,to,Fine roots , drought within two weeks.,2,2,Standard collocation: respond to
+Synthetic_S03.docx,28,COARSE,PREPOSITION,effects on the,effects of the,on,of,We isolated the , warming treatment.,3,3,Align preposition to causal agent
+Synthetic_S01.docx,31,COARSE,AGREEMENT_NUMBER,was,were,was,were,Both runoff depth and sediment yield , measured continuously.,1,1,Plural compound subject takes plural verb
+Synthetic_S01.docx,34,COARSE,AGREEMENT_NUMBER,data is,data are,is,are,Daily flux , archived in the repository.,2,2,Treat data as plural in scientific prose
+Synthetic_S02.docx,32,COARSE,AGREEMENT_NUMBER,are,is,are,is,The distribution of nitrate concentrations , strongly skewed.,1,1,Match verb to singular head noun distribution
+Synthetic_S02.docx,36,COARSE,AGREEMENT_NUMBER,concentration,concentrations,concentration,concentrations,Mean nitrate , differed among three catchments.,1,1,Pluralize repeated measured values across groups
+Synthetic_S03.docx,31,COARSE,AGREEMENT_NUMBER,analysis,analyses,analysis,analyses,All statistical , were performed in R 4.3.,1,1,Plural noun after All
+Synthetic_S03.docx,35,COARSE,AGREEMENT_NUMBER,have,has,have,has,Recent progress in eddy-covariance sensing , reduced gap-filling error.,1,1,Uncountable singular noun progress takes has
+Synthetic_S01.docx,38,COARSE,TENSE_VOICE,investigates,investigated,investigates,investigated,"In this study, we ", drought recovery across 18 stands.,1,1,Completed study action takes past tense
+Synthetic_S01.docx,41,COARSE,TENSE_VOICE,showed,shows,showed,shows,Figure 3 , the seasonal trajectory of sap flux.,1,1,Present tense for figure pointer
+Synthetic_S02.docx,39,COARSE,TENSE_VOICE,exhibits,exhibited,exhibits,exhibited,Irrigated plots , higher respiration throughout summer.,1,1,Past tense for reported experimental result
+Synthetic_S02.docx,43,COARSE,TENSE_VOICE,require,would require,require,would require,Extending this network , multi-year winter sensors.,1,2,Conditional modal for unperformed future extension
+Synthetic_S03.docx,39,COARSE,TENSE_VOICE,is,was,is,was,Soil pH , measured in a 1:2.5 water slurry.,1,1,Past tense for laboratory procedure
+Synthetic_S01.docx,45,COARSE,SPELLING_ABBREV_CASE,modelling,modeling,modelling,modeling,Spatial , followed a five-fold block design.,1,1,Enforce consistent US spelling lock
+Synthetic_S01.docx,48,COARSE,SPELLING_ABBREV_CASE,mineralisation,mineralization,mineralisation,mineralization,Net nitrogen , peaked in July.,1,1,Enforce consistent US spelling lock
+Synthetic_S02.docx,46,COARSE,SPELLING_ABBREV_CASE,Fig. 2,Figure 2,Fig.,Figure,, illustrates elevation gradients in biomass.,2,2,Spell out Figure at sentence start
+Synthetic_S03.docx,44,COARSE,SPELLING_ABBREV_CASE,soil organic carbon,SOC,soil organic carbon,SOC,Mean , declined with depth after definition.,3,1,Use abbreviation consistently once defined
+Synthetic_S01.docx,51,COARSE,DEADWOOD_DELETE,The results showed that respiration,Respiration,The results showed that r,R,, increased by 18% under warming.,5,1,Delete empty reporting preamble
+Synthetic_S02.docx,50,COARSE,DEADWOOD_DELETE,in order to,to,in order,,Cores were sieved , remove coarse roots.,3,1,Replace wordy in order to with to
+Synthetic_S02.docx,53,COARSE,DEADWOOD_DELETE,It is worth noting that soil,Soil,It is worth noting that s,S,, moisture buffered midday heat.,6,1,Delete empty meta-commentary opener
+Synthetic_S03.docx,49,COARSE,DEADWOOD_DELETE,during the period of 2005–2020,from 2005 to 2020,during the period of 2005–2020,from 2005 to 2020,Stream gauges operated , without interruption.,5,4,Simplify redundant time preamble without P013 error
+Synthetic_S03.docx,52,COARSE,DEADWOOD_DELETE,at the present time,currently,at the present time,currently,Few stations , monitor sub-hourly methane fluxes.,4,1,Replace wordy phrase with single adverb
+Synthetic_S01.docx,55,FINE,LEXICAL_PRECISION,utilized,used,utilized,used,We , a linear mixed-effects model.,1,1,Plain scientific verb preferred over utilize
+Synthetic_S01.docx,58,FINE,LEXICAL_PRECISION,employed,used,employed,used,Sensors were , to log hourly soil temperature.,1,1,Plain scientific verb preferred over employ
+Synthetic_S01.docx,61,FINE,LEXICAL_PRECISION,while,whereas,while,whereas,"Topsoil carbon rose, ", subsoil carbon remained stable.,1,1,Use whereas for non-temporal contrast
+Synthetic_S02.docx,57,FINE,LEXICAL_PRECISION,with the help of,using,with the help of,using,Maps were projected , open-source geospatial tools.,4,1,Replace wordy instrumental phrase with using
+Synthetic_S02.docx,60,FINE,LEXICAL_PRECISION,carried out,conducted,carried out,conducted,Field campaigns were , across three consecutive summers.,2,1,Concise academic verb for field work
+Synthetic_S02.docx,63,FINE,LEXICAL_PRECISION,on the contrary,in contrast,on the contrary,in contrast,Clay soils retained water; ,", sandy soils drained rapidly.",3,2,Use in contrast between two factual states
+Synthetic_S03.docx,56,FINE,LEXICAL_PRECISION,due to the fact that,because,due to the fact that,because,Uptake slowed , stomata closed at midday.,5,1,Delete fact-that filler
+Synthetic_S03.docx,59,FINE,LEXICAL_PRECISION,prior to,before,prior to,before,Samples were air-dried , grinding.,2,1,Prefer plain before over prior to
+Synthetic_S03.docx,62,FINE,LEXICAL_PRECISION,certify,identify,certify,identify,Cluster analysis helped , three hydrological regimes.,1,1,Correct semantic mismatch certify -> identify
+Synthetic_S04.docx,10,FINE,LEXICAL_PRECISION,strong,high,strong,high,Riparian zones held , nitrate concentrations in spring.,1,1,Idiomatic collocation: high concentrations
+Synthetic_S04.docx,14,FINE,LEXICAL_PRECISION,not clear,unclear,not clear,unclear,Subsoil turnover rates remain , in arid basins.,2,1,Tighten predicate adjective
+Synthetic_S04.docx,18,FINE,LEXICAL_PRECISION,less,fewer,less,fewer,High-elevation transects contained , sampling plots.,1,1,Use fewer with countable plural noun
+Synthetic_S04.docx,22,FINE,LEXICAL_PRECISION,amount of,number of,amount of,number of,The , weather stations decreased above 3000 m.,2,2,Use number of for countable items
+Synthetic_S04.docx,26,FINE,LEXICAL_PRECISION,due to,because of,due to,because of,Runoff declined , reduced winter snowpack.,2,2,Prefer because of in adverbial causal clause
+Synthetic_S01.docx,65,FINE,LOCAL_SYNTAX_REFINEMENT,aboveground biomass and belowground biomass,aboveground and belowground biomass,biomass and belowground,and belowground,We harvested , at peak growth.,5,4,Prune repeated head noun in parallel series
+Synthetic_S02.docx,66,FINE,LOCAL_SYNTAX_REFINEMENT,only occurred in,occurred only in,only occurred,occurred only,Severe frost damage , exposed ridge plots.,3,3,Place only directly before its restricted target
+Synthetic_S03.docx,65,FINE,LOCAL_SYNTAX_REFINEMENT,"This shift, combined with warming,","Combined with warming, this shift","This shift, combined with warming,","Combined with warming, this shift",, accelerated litter decay.,5,5,Front modifier to keep subject close to verb
+Synthetic_S04.docx,30,FINE,LOCAL_SYNTAX_REFINEMENT,the temperature and the precipitation,temperature and precipitation,the temperature and the,temperature and,"Across basins, ", explained 54% of variance.,5,3,Prune redundant articles in coordinate pair
+Synthetic_S01.docx,69,FINE,CLAUSE_JUNCTION_SPLIT,", however,","; however,",", however,","; however,",Canopy height increased, basal area changed little.,1,1,Repair comma splice with semicolon before however
+Synthetic_S02.docx,70,FINE,CLAUSE_JUNCTION_SPLIT,", preventing runoff",. This cover prevents runoff,", preventing",. This cover prevents,Dense mulch intercepted rainfall, on steep slopes.,2,4,Split overloaded participle tail with summary noun
+Synthetic_S03.docx,69,FINE,CLAUSE_JUNCTION_SPLIT,", besides,",". In addition,",", besides,",". In addition,",Clay content buffered pH, iron oxides stabilized carbon.,1,2,Replace informal comma-spliced besides
+Synthetic_S04.docx,34,FINE,CLAUSE_JUNCTION_SPLIT,", therefore,","; therefore,",", therefore,","; therefore,",Snowmelt arrived earlier, peak discharge shifted to April.,1,1,Repair comma splice before therefore
+Synthetic_S04.docx,38,FINE,CLAUSE_JUNCTION_SPLIT,This suggests,This mismatch suggests,This,This mismatch,Modeled and observed fluxes diverged. , a missing winter process.,2,3,Anchor bare demonstrative with domain summary noun
+Synthetic_S01.docx,73,FINE,COMPARISON_ALIGNMENT,than grassland,than that in grasslands,grassland,that in grasslands,Forest topsoil carbon density was higher , under similar rainfall.,2,4,Align compared quantities with that in
+Synthetic_S02.docx,74,FINE,COMPARISON_ALIGNMENT,compared with previous studies,compared with those of previous studies,previous studies,those of previous studies,Our nitrogen fluxes were lower , in boreal basins.,4,6,Align plural compared quantities with those of
+Synthetic_S03.docx,73,FINE,COMPARISON_ALIGNMENT,than control plots,than that in control plots,control plots,that in control plots,Mean respiration was 21% higher , during August.,3,5,Align singular quantity respiration across treatments
+Synthetic_S01.docx,77,FINE,NOMINALIZATION_TO_VERB,for an accurate assessment of,to accurately assess,for an accurate assessment of,to accurately assess,Long-term towers are needed , regional carbon balance.,5,3,Unpack heavy nominalization into active infinitive
+Synthetic_S02.docx,78,FINE,NOMINALIZATION_TO_VERB,performed an evaluation of,evaluated,performed an evaluation of,evaluated,We , model sensitivity across five elevation bands.,4,1,Replace weak verb plus nominalization with finite verb
+Synthetic_S03.docx,77,FINE,NOMINALIZATION_TO_VERB,exhibited a declining trend,declined,exhibited a declining trend,declined,Summer groundwater depth , across all monitored wells.,4,1,Replace bloated nominalized trend with direct verb
+Synthetic_S04.docx,42,FINE,NOMINALIZATION_TO_VERB,conducted a comparison of,compared,conducted a comparison of,compared,We , random and spatial cross-validation errors.,4,1,Unpack nominalization into direct verb
