@@ -1,0 +1,615 @@
+{
+  "schema_version": 1,
+  "description": "Curated UK/US/Oxford-UK scientific spelling lexicon (V4.2.0). Never uses blind suffix rules; explicitly excludes shared plural 'analyses' and non-ise stems.",
+  "hard_excluded_surfaces": [
+    "analyses", "analysis",
+    "exercise", "exercises", "exercised", "exercising",
+    "supervise", "supervises", "supervised", "supervising",
+    "comprise", "comprises", "comprised", "comprising",
+    "compromise", "compromises", "compromised", "compromising",
+    "advise", "advises", "advised", "advising",
+    "revise", "revises", "revised", "revising",
+    "arise", "arises", "arising",
+    "precise", "precisely", "concise", "concisely",
+    "improvise", "improvises", "improvised", "improvising",
+    "paradise", "enterprise", "enterprises", "merchandise", "franchise", "franchises",
+    "demise", "premise", "premises", "treatise", "treatises",
+    "surmise", "surmises", "surmised", "surmising",
+    "disguise", "disguises", "disguised", "disguising",
+    "despise", "despises", "despised", "despising",
+    "devise", "devises", "devised", "devising",
+    "incise", "incises", "incised", "incising",
+    "excise", "excises", "excised", "excising",
+    "televise", "televises", "televised", "televising",
+    "advertise", "advertises", "advertised", "advertising",
+    "apprise", "apprises", "apprised", "apprising",
+    "surprise", "surprises", "surprised", "surprising", "surprisingly",
+    "sunrise", "clockwise", "counterclockwise", "otherwise", "likewise",
+    "stepwise", "pairwise", "elementwise", "piecewise", "lengthwise", "crosswise",
+    "parameter", "parameters", "diameter", "diameters", "perimeter", "perimeters",
+    "thermometer", "thermometers", "pyrgeometer", "pyrgeometers", "pyranometer", "pyranometers",
+    "barometer", "barometers", "hygrometer", "hygrometers", "anemometer", "anemometers",
+    "spectrometer", "spectrometers", "radiometer", "radiometers", "altimeter", "altimeters",
+    "ceilometer", "ceilometers", "calorimeter", "calorimeters", "densitometer", "densitometers",
+    "program", "programs", "programmed", "programming", "programme", "programmes",
+    "disk", "disks", "disc", "discs",
+    "tire", "tires", "tyre", "tyres",
+    "draft", "drafts", "draught", "draughts",
+    "storey", "storeys", "story", "stories"
+  ],
+  "families": [
+    {
+      "id": "behaviour",
+      "axis": "our",
+      "evidence": "strong",
+      "pairs": [
+        ["behaviour", "behavior"],
+        ["behaviours", "behaviors"],
+        ["behavioural", "behavioral"],
+        ["behaviourally", "behaviorally"]
+      ]
+    },
+    {
+      "id": "colour",
+      "axis": "our",
+      "evidence": "strong",
+      "pairs": [
+        ["colour", "color"],
+        ["colours", "colors"],
+        ["coloured", "colored"],
+        ["colouring", "coloring"],
+        ["colourful", "colorful"],
+        ["colourless", "colorless"],
+        ["discolouration", "discoloration"]
+      ]
+    },
+    {
+      "id": "vapour",
+      "axis": "our",
+      "evidence": "strong",
+      "pairs": [
+        ["vapour", "vapor"],
+        ["vapours", "vapors"]
+      ]
+    },
+    {
+      "id": "neighbour",
+      "axis": "our",
+      "evidence": "strong",
+      "pairs": [
+        ["neighbour", "neighbor"],
+        ["neighbours", "neighbors"],
+        ["neighbouring", "neighboring"],
+        ["neighbourhood", "neighborhood"],
+        ["neighbourhoods", "neighborhoods"]
+      ]
+    },
+    {
+      "id": "favour",
+      "axis": "our",
+      "evidence": "strong",
+      "pairs": [
+        ["favour", "favor"],
+        ["favours", "favors"],
+        ["favoured", "favored"],
+        ["favouring", "favoring"],
+        ["favourable", "favorable"],
+        ["unfavourable", "unfavorable"],
+        ["favourably", "favorably"],
+        ["unfavourably", "unfavorably"]
+      ]
+    },
+    {
+      "id": "labour",
+      "axis": "our",
+      "evidence": "strong",
+      "pairs": [
+        ["labour", "labor"],
+        ["labours", "labors"],
+        ["laboured", "labored"],
+        ["labouring", "laboring"]
+      ]
+    },
+    {
+      "id": "honour",
+      "axis": "our",
+      "evidence": "strong",
+      "pairs": [
+        ["honour", "honor"],
+        ["honours", "honors"],
+        ["honoured", "honored"]
+      ]
+    },
+    {
+      "id": "odour",
+      "axis": "our",
+      "evidence": "strong",
+      "pairs": [
+        ["odour", "odor"],
+        ["odours", "odors"]
+      ]
+    },
+    {
+      "id": "flavour",
+      "axis": "our",
+      "evidence": "strong",
+      "pairs": [
+        ["flavour", "flavor"],
+        ["flavours", "flavors"]
+      ]
+    },
+    {
+      "id": "rigour",
+      "axis": "our",
+      "evidence": "strong",
+      "pairs": [
+        ["rigour", "rigor"]
+      ]
+    },
+    {
+      "id": "vigour",
+      "axis": "our",
+      "evidence": "strong",
+      "pairs": [
+        ["vigour", "vigor"]
+      ]
+    },
+    {
+      "id": "tumour",
+      "axis": "our",
+      "evidence": "strong",
+      "pairs": [
+        ["tumour", "tumor"],
+        ["tumours", "tumors"]
+      ]
+    },
+    {
+      "id": "harbour",
+      "axis": "our",
+      "evidence": "strong",
+      "pairs": [
+        ["harbour", "harbor"],
+        ["harbours", "harbors"],
+        ["harboured", "harbored"],
+        ["harbouring", "harboring"]
+      ]
+    },
+    {
+      "id": "endeavour",
+      "axis": "our",
+      "evidence": "strong",
+      "pairs": [
+        ["endeavour", "endeavor"],
+        ["endeavours", "endeavors"],
+        ["endeavoured", "endeavored"]
+      ]
+    },
+    {
+      "id": "centre",
+      "axis": "re",
+      "evidence": "strong",
+      "pairs": [
+        ["centre", "center"],
+        ["centres", "centers"],
+        ["centred", "centered"],
+        ["centring", "centering"]
+      ]
+    },
+    {
+      "id": "litre",
+      "axis": "re",
+      "evidence": "strong",
+      "pairs": [
+        ["litre", "liter"],
+        ["litres", "liters"],
+        ["millilitre", "milliliter"],
+        ["millilitres", "milliliters"],
+        ["microlitre", "microliter"],
+        ["microlitres", "microliters"]
+      ]
+    },
+    {
+      "id": "fibre",
+      "axis": "re",
+      "evidence": "strong",
+      "pairs": [
+        ["fibre", "fiber"],
+        ["fibres", "fibers"]
+      ]
+    },
+    {
+      "id": "theatre",
+      "axis": "re",
+      "evidence": "strong",
+      "pairs": [
+        ["theatre", "theater"],
+        ["theatres", "theaters"]
+      ]
+    },
+    {
+      "id": "metre",
+      "axis": "re",
+      "evidence": "strong",
+      "context_rule": "unit_length_only",
+      "pairs": [
+        ["metre", "meter"],
+        ["metres", "meters"],
+        ["kilometre", "kilometer"],
+        ["kilometres", "kilometers"],
+        ["centimetre", "centimeter"],
+        ["centimetres", "centimeters"],
+        ["millimetre", "millimeter"],
+        ["millimetres", "millimeters"],
+        ["micrometre", "micrometer"],
+        ["micrometres", "micrometers"],
+        ["nanometre", "nanometer"],
+        ["nanometres", "nanometers"]
+      ]
+    },
+    {
+      "id": "modelled",
+      "axis": "ll",
+      "evidence": "strong",
+      "pairs": [
+        ["modelled", "modeled"],
+        ["modelling", "modeling"],
+        ["modeller", "modeler"],
+        ["modellers", "modelers"]
+      ]
+    },
+    {
+      "id": "labelled",
+      "axis": "ll",
+      "evidence": "strong",
+      "pairs": [
+        ["labelled", "labeled"],
+        ["labelling", "labeling"],
+        ["unlabelled", "unlabeled"]
+      ]
+    },
+    {
+      "id": "travelled",
+      "axis": "ll",
+      "evidence": "strong",
+      "pairs": [
+        ["travelled", "traveled"],
+        ["travelling", "traveling"],
+        ["traveller", "traveler"],
+        ["travellers", "travelers"]
+      ]
+    },
+    {
+      "id": "levelled",
+      "axis": "ll",
+      "evidence": "strong",
+      "pairs": [
+        ["levelled", "leveled"],
+        ["levelling", "leveling"]
+      ]
+    },
+    {
+      "id": "cancelled",
+      "axis": "ll",
+      "evidence": "strong",
+      "pairs": [
+        ["cancelled", "canceled"],
+        ["cancelling", "canceling"]
+      ]
+    },
+    {
+      "id": "signalled",
+      "axis": "ll",
+      "evidence": "strong",
+      "pairs": [
+        ["signalled", "signaled"],
+        ["signalling", "signaling"]
+      ]
+    },
+    {
+      "id": "fuelled",
+      "axis": "ll",
+      "evidence": "strong",
+      "pairs": [
+        ["fuelled", "fueled"],
+        ["fuelling", "fueling"]
+      ]
+    },
+    {
+      "id": "channelled",
+      "axis": "ll",
+      "evidence": "strong",
+      "pairs": [
+        ["channelled", "channeled"],
+        ["channelling", "channeling"]
+      ]
+    },
+    {
+      "id": "equalled",
+      "axis": "ll",
+      "evidence": "strong",
+      "pairs": [
+        ["equalled", "equaled"],
+        ["equalling", "equaling"]
+      ]
+    },
+    {
+      "id": "totalled",
+      "axis": "ll",
+      "evidence": "strong",
+      "pairs": [
+        ["totalled", "totaled"],
+        ["totalling", "totaling"]
+      ]
+    },
+    {
+      "id": "unravelled",
+      "axis": "ll",
+      "evidence": "strong",
+      "pairs": [
+        ["unravelled", "unraveled"],
+        ["unravelling", "unraveling"]
+      ]
+    },
+    {
+      "id": "fulfil",
+      "axis": "ll",
+      "evidence": "strong",
+      "pairs": [
+        ["fulfil", "fulfill"],
+        ["fulfils", "fulfills"],
+        ["fulfilment", "fulfillment"]
+      ]
+    },
+    {
+      "id": "enrolment",
+      "axis": "ll",
+      "evidence": "strong",
+      "pairs": [
+        ["enrolment", "enrollment"],
+        ["enrolments", "enrollments"]
+      ]
+    },
+    {
+      "id": "analyse",
+      "axis": "yse",
+      "evidence": "strong",
+      "pairs": [
+        ["analyse", "analyze"],
+        ["analysed", "analyzed"],
+        ["analysing", "analyzing"],
+        ["reanalyse", "reanalyze"],
+        ["reanalysed", "reanalyzed"],
+        ["reanalysing", "reanalyzing"]
+      ],
+      "us_only": ["analyzes", "reanalyzes"]
+    },
+    {
+      "id": "paralyse",
+      "axis": "yse",
+      "evidence": "strong",
+      "pairs": [
+        ["paralyse", "paralyze"],
+        ["paralyses", "paralyzes"],
+        ["paralysed", "paralyzed"],
+        ["paralysing", "paralyzing"]
+      ]
+    },
+    {
+      "id": "catalyse",
+      "axis": "yse",
+      "evidence": "strong",
+      "pairs": [
+        ["catalyse", "catalyze"],
+        ["catalyses", "catalyzes"],
+        ["catalysed", "catalyzed"],
+        ["catalysing", "catalyzing"]
+      ]
+    },
+    {
+      "id": "hydrolyse",
+      "axis": "yse",
+      "evidence": "strong",
+      "pairs": [
+        ["hydrolyse", "hydrolyze"],
+        ["hydrolyses", "hydrolyzes"],
+        ["hydrolysed", "hydrolyzed"],
+        ["hydrolysing", "hydrolyzing"]
+      ]
+    },
+    {
+      "id": "defence",
+      "axis": "ce",
+      "evidence": "strong",
+      "pairs": [
+        ["defence", "defense"],
+        ["defences", "defenses"],
+        ["offence", "offense"],
+        ["offences", "offenses"],
+        ["pretence", "pretense"]
+      ]
+    },
+    {
+      "id": "palaeo",
+      "axis": "ae_oe",
+      "evidence": "strong",
+      "pairs": [
+        ["palaeoecology", "paleoecology"],
+        ["palaeoclimate", "paleoclimate"],
+        ["palaeoclimatic", "paleoclimatic"],
+        ["palaeoclimatology", "paleoclimatology"],
+        ["palaeobotany", "paleobotany"],
+        ["palaeontology", "paleontology"],
+        ["palaeontological", "paleontological"],
+        ["palaeoenvironmental", "paleoenvironmental"],
+        ["palaeosol", "paleosol"],
+        ["palaeosols", "paleosols"],
+        ["palaeohydrology", "paleohydrology"]
+      ]
+    },
+    {
+      "id": "haem_oe",
+      "axis": "ae_oe",
+      "evidence": "strong",
+      "pairs": [
+        ["haemoglobin", "hemoglobin"],
+        ["anaemia", "anemia"],
+        ["anaesthetic", "anesthetic"],
+        ["oestrogen", "estrogen"],
+        ["faeces", "feces"],
+        ["faecal", "fecal"],
+        ["oedema", "edema"],
+        ["paediatric", "pediatric"]
+      ]
+    },
+    {
+      "id": "aluminium",
+      "axis": "misc",
+      "evidence": "strong",
+      "pairs": [
+        ["aluminium", "aluminum"]
+      ]
+    },
+    {
+      "id": "sceptical",
+      "axis": "misc",
+      "evidence": "strong",
+      "pairs": [
+        ["sceptical", "skeptical"],
+        ["scepticism", "skepticism"]
+      ]
+    },
+    {
+      "id": "manoeuvre",
+      "axis": "misc",
+      "evidence": "strong",
+      "pairs": [
+        ["manoeuvre", "maneuver"],
+        ["manoeuvres", "maneuvers"],
+        ["manoeuvred", "maneuvered"],
+        ["manoeuvring", "maneuvering"]
+      ]
+    },
+    {
+      "id": "artefact",
+      "axis": "misc",
+      "evidence": "strong",
+      "pairs": [
+        ["artefact", "artifact"],
+        ["artefacts", "artifacts"]
+      ]
+    },
+    {
+      "id": "plough",
+      "axis": "misc",
+      "evidence": "strong",
+      "pairs": [
+        ["plough", "plow"],
+        ["ploughs", "plows"],
+        ["ploughed", "plowed"],
+        ["ploughing", "plowing"]
+      ]
+    },
+    {
+      "id": "mould",
+      "axis": "misc",
+      "evidence": "strong",
+      "pairs": [
+        ["mould", "mold"],
+        ["moulds", "molds"],
+        ["moulded", "molded"],
+        ["moulding", "molding"]
+      ]
+    },
+    {
+      "id": "catalogue",
+      "axis": "ogue",
+      "evidence": "shared_variant",
+      "pairs": [
+        ["catalogue", "catalog"],
+        ["catalogues", "catalogs"]
+      ]
+    },
+    {
+      "id": "dialogue",
+      "axis": "ogue",
+      "evidence": "shared_variant",
+      "pairs": [
+        ["dialogue", "dialog"],
+        ["dialogues", "dialogs"]
+      ]
+    },
+    {
+      "id": "analogue",
+      "axis": "ogue",
+      "evidence": "shared_variant",
+      "pairs": [
+        ["analogue", "analog"],
+        ["analogues", "analogs"]
+      ]
+    },
+    {
+      "id": "grey",
+      "axis": "misc",
+      "evidence": "shared_variant",
+      "context_rule": "lowercase_non_unit",
+      "pairs": [
+        ["grey", "gray"]
+      ]
+    },
+    {
+      "id": "acknowledgement",
+      "axis": "misc",
+      "evidence": "shared_variant",
+      "pairs": [
+        ["acknowledgement", "acknowledgment"],
+        ["acknowledgements", "acknowledgments"]
+      ]
+    },
+    {
+      "id": "licence_practice",
+      "axis": "noun_verb",
+      "evidence": "context_guarded",
+      "context_rule": "noun_verb_practice_licence",
+      "pairs": [
+        ["licence", "license"],
+        ["licences", "licenses"],
+        ["practise", "practice"],
+        ["practises", "practices"],
+        ["practised", "practiced"],
+        ["practising", "practicing"]
+      ]
+    }
+  ],
+  "ize_stems": [
+    "normalize", "standardize", "organize", "reorganize", "characterize",
+    "optimize", "utilize", "mineralize", "parameterize", "parametrize",
+    "summarize", "linearize", "localize", "globalize", "stabilize",
+    "destabilize", "mobilize", "immobilize", "oxidize", "ionize",
+    "vaporize", "polymerize", "synthesize", "hypothesize", "categorize",
+    "prioritize", "emphasize", "minimize", "maximize", "synchronize",
+    "urbanize", "colonize", "fertilize", "sterilize", "neutralize",
+    "generalize", "specialize", "visualize", "realize", "recognize",
+    "harmonize", "homogenize", "discretize", "regularize", "penalize",
+    "randomize", "acclimatize", "modernize", "centralize", "decentralize",
+    "industrialize", "mechanize", "digitize", "rationalize", "systematize",
+    "theorize", "criticize", "scrutinize", "subsidize", "finalize",
+    "initialize", "serialize", "vectorize", "parallelize", "idealize",
+    "conceptualize", "contextualize", "operationalize", "regionalize",
+    "volatilize", "quantize", "sensitize", "desensitize", "solubilize",
+    "carbonize", "decarbonize", "salinize", "desalinize", "monetize",
+    "marginalize", "polarize", "depolarize",
+    "fossilize", "crystallize", "recrystallize", "sanitize"
+  ],
+  "non_iupac_advisory": [
+    ["sulphur", "sulfur"],
+    ["sulphurs", "sulfurs"],
+    ["sulphate", "sulfate"],
+    ["sulphates", "sulfates"],
+    ["sulphide", "sulfide"],
+    ["sulphides", "sulfides"],
+    ["sulphuric", "sulfuric"],
+    ["sulphurous", "sulfurous"],
+    ["sulphite", "sulfite"],
+    ["sulphites", "sulfites"]
+  ]
+}

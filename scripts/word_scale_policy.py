@@ -88,10 +88,9 @@ WORD_TOKEN_RE = re.compile(
 NUM_RE = re.compile(r"(?<![A-Za-z])[-+]?\d+(?:[.,]\d+)*(?:[Ee][-+]?\d+)?")
 OP_SYMBOL_RE = re.compile(r"[<>≤≥=±%‰×~≈]")
 
-# Abbreviation-safe sentence splitter
+# Abbreviation-safe sentence splitter (case-sensitive single-capital initial \b[A-Z]\.)
 ABBREV_END_RE = re.compile(
-    r"(?:\b(?:et\s+al|Fig|Figs|Eq|Eqs|Tab|Ref|Refs|No|Vol|Dr|Prof|Mr|Ms|Mrs|vs|cf|ca|approx|sp|spp|var|subsp|e\.g|i\.e|etc)\.|[A-Z]\.)$",
-    re.I,
+    r"(?:(?i:\b(?:et\s+al|Fig|Figs|Eq|Eqs|Tab|Ref|Refs|No|Vol|Dr|Prof|Mr|Ms|Mrs|vs|cf|ca|approx|sp|spp|var|subsp|e\.g|i\.e|etc)\.)|\b[A-Z]\.)$"
 )
 
 

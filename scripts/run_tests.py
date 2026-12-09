@@ -79,6 +79,11 @@ def main():
     if (SCRIPTS / "test_v41_gate.py").exists():
         import test_v41_gate
         test_v41_gate.check()
+    # Also run V4.2 mechanical QA, _shared parity, and Stage 1->2 handoff regression tests
+    if (ROOT / "tests" / "test_v42_mechanical.py").exists():
+        sys.path.insert(0, str(ROOT / "tests"))
+        import test_v42_mechanical
+        test_v42_mechanical.check()
     print("Regression: PASS")
 
 if __name__ == "__main__":

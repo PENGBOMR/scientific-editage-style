@@ -13,8 +13,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Compile scripts
-        run: python -m py_compile scripts/*.py
-      - name: Validate repository structure
+        run: python -m py_compile scripts/*.py scripts/_shared/*.py tests/*.py
+      - name: Validate repository structure and _shared parity
         run: python scripts/validate_skill.py
       - name: Install redline dependencies
         run: python -m pip install -r requirements.txt
@@ -23,3 +23,6 @@ jobs:
           python scripts/run_tests.py
           python scripts/test_micro_redline.py
           python scripts/test_v3.py
+          python scripts/test_v3_2_citation_gate.py
+          python scripts/test_format_protection.py
+          python scripts/test_reference_protection.py

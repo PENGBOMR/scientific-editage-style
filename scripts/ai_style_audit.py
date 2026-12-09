@@ -22,12 +22,22 @@ import re
 from zipfile import ZipFile
 from lxml import etree
 
+from _shared import load_style_ownership
 from ooxml_projection import URI as W, W as W_BR, NS, own_elements
 from word_scale_policy import split_sentences_with_offsets
 
 ROOT = Path(__file__).resolve().parents[1]
 LEXICON_PATH = ROOT / "references" / "v41_word_scale_lexicon.json"
 LEXICON = json.loads(LEXICON_PATH.read_text(encoding="utf-8")) if LEXICON_PATH.exists() else {}
+STYLE_OWNERSHIP = load_style_ownership()
+# Stage 2 delta-owned types per _shared/style_ownership.json: pre-existing standalone hits
+# are emitted as non-gating INFO residual_upstream; delta introductions block!
+DELTA_OWNED_TYPES = {
+    "ai_buzzword": "ai.buzzword",
+    "sense_guarded_ai_word": "ai.buzzword",
+    "em_dash": "ai.em_dash_density",
+    "coined_compound": "ai.coined_compound",
+}
 
 REF_HEADINGS = {"references", "literature cited", "bibliography", "reference list", "works cited", "参考文献", "参考文献目录"}
 
@@ -283,6 +293,17 @@ def scan_paragraphs(paras, level="STRICT"):
                     "severity": "review",
                     "why": "Check whether paragraph openings have become formulaic.",
                 })
+
+    # Tag Stage-1-owned style rules per _shared/style_ownership.json so standalone Stage 2
+    # surfaces pre-existing upstream hits as non-gating INFO residual_upstream (delta-only gating).
+    rules_map = STYLE_OWNERSHIP.get("rules", {})
+    for f in findings:
+        rule_id = DELTA_OWNED_TYPES.get(f.get("type"))
+        if rule_id and rules_map.get(rule_id, {}).get("stage2") == "delta":
+            f["ownership_rule"] = rule_id
+            f["ownership_mode"] = "delta"
+            f["residual_upstream"] = True
+            f["severity"] = "INFO"
     return findings
 
 
@@ -330,6 +351,8 @@ def diff_findings(before_findings: list[dict], after_findings: list[dict]) -> di
 
 
 def main():
+    from manuscript_io import ensure_utf8_stdio
+    ensure_utf8_stdio()
     ap = argparse.ArgumentParser()
     ap.add_argument("manuscript")
     ap.add_argument("--before", help="Optional pre-polish manuscript to compute before/after style delta")

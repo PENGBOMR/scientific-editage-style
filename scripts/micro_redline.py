@@ -376,7 +376,8 @@ def modify(
         paras = doc.xpath(".//w:body//w:p", namespaces=NS)
         from reference_protection import manifest as reference_manifest, assert_safe_edit
 
-        registry = reference_manifest(doc)
+        styles_root = new_tree(zi.read("word/styles.xml")) if "word/styles.xml" in names else None
+        registry = reference_manifest(doc, styles_root=styles_root)
         orig_texts = [para_text(p) for p in paras]
 
         cid = 1

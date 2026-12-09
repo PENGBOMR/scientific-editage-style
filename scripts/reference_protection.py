@@ -25,11 +25,53 @@ HEADINGS={'references','literature cited','bibliography','reference list','works
 PAREN_CITE=re.compile(r'\((?=[^()]{0,260}(?:[A-ZÀ-ÖØ-Þ][A-Za-zÀ-ÿ’\x27-]+\s*,?\s*(?:18|19|20)\d{2}[a-z]?\b|et\s+al\.\s*,?\s*(?:18|19|20)\d{2}[a-z]?\b))[^()]{0,260}\)')
 NUMERIC_CITE=re.compile(r'(?<!\w)\[(?:\s*\d{1,4}(?:\s*[-–,;]\s*\d{1,4})*\s*)\]')
 NARRATIVE_CITE=re.compile(r"\b[A-ZÀ-ÖØ-Þ][A-Za-zÀ-ÿ’\x27\-]+(?:\s+et\s+al\.)?(?:\s+(?:and|&)\s+[A-ZÀ-ÖØ-Þ][A-Za-zÀ-ÿ’\x27\-]+)?\s*\((?:18|19|20)\d{2}[a-z]?\)")
+SUP_NUMERIC_CLUSTER_RE=re.compile(r'^[ \t\u00a0\u202f]*[1-9][0-9]*(?:[ \t\u00a0\u202f]*[,;\-\u2010\u2011\u2013\u2014][ \t\u00a0\u202f]*[1-9][0-9]*)*[+*†‡ \t\u00a0\u202f]*$')
+UNIT_EXP_PREV_RE=re.compile(r'(?:^|[\s(\[/])(?:m|s|K|W|J|g|kg|mol|Pa|kPa|hPa|MPa|h|hr|d|yr|ha|L|mL|cm|mm|km|Hz|kHz|kB|R|r|x|y|10)$')
 # Inline surname-year numeric style e.g. (Pimm,1984;Ives & Carpenter,2007) in PAREN_CITE.
 # Heading style may be Heading N or journal-custom; exact section label is most reliable.
 
 def parse(raw):
     return etree.fromstring(raw,parser=etree.XMLParser(remove_blank_text=False,resolve_entities=False))
+
+def _resolve_superscript_styles(styles_root):
+    """Return styleIds whose resolved w:vertAlign is 'superscript' (cycle-safe)."""
+    if styles_root is None:
+        return set()
+    parent_map={}
+    direct_va={}
+    for st in styles_root.findall('.//'+W+'style'):
+        sid=st.get(W+'styleId')
+        if not sid:
+            continue
+        based=st.find(W+'basedOn')
+        if based is not None and based.get(W+'val'):
+            parent_map[sid]=based.get(W+'val')
+        va=st.find('./'+W+'rPr/'+W+'vertAlign')
+        if va is not None and va.get(W+'val'):
+            direct_va[sid]=va.get(W+'val').lower()
+    sup_ids=set()
+    for sid in set(parent_map)|set(direct_va):
+        cur=sid; seen=set(); resolved=None
+        while cur and cur not in seen:
+            seen.add(cur)
+            if cur in direct_va:
+                resolved=direct_va[cur]; break
+            cur=parent_map.get(cur)
+        if resolved=='superscript':
+            sup_ids.add(sid)
+    return sup_ids
+
+def _run_is_superscript(run, sup_styles=None):
+    rpr=run.find(W+'rPr')
+    if rpr is not None:
+        va=rpr.find(W+'vertAlign')
+        if va is not None and va.get(W+'val'):
+            return va.get(W+'val').lower()=='superscript'
+        if sup_styles:
+            rs=rpr.find(W+'rStyle')
+            if rs is not None and rs.get(W+'val') in sup_styles:
+                return True
+    return False
 
 def _merge(regions):
     if not regions:return []
@@ -41,31 +83,56 @@ def _merge(regions):
         else:out.append((a,b,reason))
     return out
 
-def paragraph_regions(p, bibliography=False):
+def paragraph_regions(p, bibliography=False, sup_styles=None):
     """Offsets follow visible w:t projection. Field results treated as immutable.
 
-    Special plain-run structures and known superscript numeric citations are
-    protected even when a citation-manager integration is not recognized.
+    Special plain-run structures and single- or multi-run superscript numeric
+    citation clusters (e.g. '1–3', '8,32,33') are protected even when a
+    citation-manager integration is not recognized.
     """
     whole=para_text(p)
     if bibliography:
         return [(0,len(whole),'REFERENCE_LIST')] if whole else [],whole
     regs=[];position=0;field=0
+    sup_start=None;sup_end=None;sup_buf=[]
+    def _flush_sup():
+        nonlocal sup_start,sup_end,sup_buf
+        if sup_start is not None and sup_buf:
+            s=''.join(sup_buf)
+            if s.strip() and SUP_NUMERIC_CLUSTER_RE.fullmatch(s):
+                # Exclude unit/math exponents like m^2, R^2, 10^3 (single short int after unit/10/R)
+                is_single_exp=(s.strip().isdigit() and len(s.strip())<=2 and bool(UNIT_EXP_PREV_RE.search(whole[:sup_start])))
+                if not is_single_exp:
+                    regs.append((sup_start,sup_end,'SUPERSCRIPT_NUMERIC'))
+        sup_start=None;sup_end=None;sup_buf=[]
     for el in own_elements(p):
         if el.tag==W+'fldChar':
+            _flush_sup()
             typ=el.get(W+'fldCharType')
             if typ=='begin':field+=1
             elif typ=='end':field=max(0,field-1)
+            continue
+        if el.tag in (W+'br',W+'tab',W+'cr'):
+            _flush_sup()
+            continue
         if el.tag!=W+'t':continue
         value=el.text or ''; end=position+len(value)
         ancestors=list(el.iterancestors())
         special=any(a.tag in (W+'fldSimple',W+'sdt',W+'hyperlink') for a in ancestors)
-        sup=any(a.tag==W+'r' and a.find('./'+W+'rPr/'+W+'vertAlign') is not None and
-                a.find('./'+W+'rPr/'+W+'vertAlign').get(W+'val')=='superscript'
-                for a in ancestors)
-        if (field>0 or special or (sup and value.strip().isdigit())) and value:
-            regs.append((position,end,'WORD_FIELD_OR_BIBLIOGRAPHIC_CONTAINER' if not sup else 'SUPERSCRIPT_NUMERIC'))
+        run=next((a for a in ancestors if a.tag==W+'r'),None)
+        sup=(run is not None and _run_is_superscript(run,sup_styles))
+        if (field>0 or special) and value:
+            _flush_sup()
+            regs.append((position,end,'WORD_FIELD_OR_BIBLIOGRAPHIC_CONTAINER'))
+        elif sup and value:
+            if sup_start is None:
+                sup_start=position
+            sup_end=end
+            sup_buf.append(value)
+        else:
+            _flush_sup()
         position=end
+    _flush_sup()
     for pat,label in [(PAREN_CITE,'AUTHOR_YEAR'),(NARRATIVE_CITE,'NARRATIVE'),(NUMERIC_CITE,'NUMERIC')]:
         for m in pat.finditer(whole):regs.append((m.start(),m.end(),label))
     # Detect REF-like bookmarks that hold citation text (using begin/end in same paragraph).
@@ -83,13 +150,14 @@ def paragraph_regions(p, bibliography=False):
         elif el.tag==W+'t':pos+=len(el.text or '')
     return _merge(regs),whole
 
-def manifest(root):
+def manifest(root, styles_root=None):
+    sup_styles=_resolve_superscript_styles(styles_root)
     paras=root.xpath('.//w:body//w:p',namespaces=NS)
     refs_on=False;out=[]
     for i,p in enumerate(paras):
         visible=para_text(p)
         if visible.strip().lower().rstrip(':：').strip() in HEADINGS:refs_on=True
-        regions,text=paragraph_regions(p,refs_on)
+        regions,text=paragraph_regions(p,refs_on,sup_styles=sup_styles)
         if refs_on:regions=[(0,len(text),'BIBLIOGRAPHY_SECTION')] if text else []
         out.append({'i':i,'text':text,'refs':refs_on,'regions':regions,'protected':[(text[a:b],label) for a,b,label in regions]})
     return out
@@ -107,6 +175,9 @@ def assert_safe_edit(registry,paragraph_index,offset,before,after):
             if overlaps:
                 raise ValueError(f'Paragraph {paragraph_index}: edit touches protected {kind} span ({rs}:{re})')
 
+def _read_styles(zf):
+    return parse(zf.read('word/styles.xml')) if 'word/styles.xml' in zf.namelist() else None
+
 def audit(source,target):
     """Compare protected visible content in source and accepted-view target.
 
@@ -114,8 +185,8 @@ def audit(source,target):
     of citation spans, even when all non-text field instruction nodes survive.
     """
     with ZipFile(source) as zs,ZipFile(target) as zt:
-        a=manifest(parse(zs.read('word/document.xml')))
-        b=manifest(parse(zt.read('word/document.xml')))
+        a=manifest(parse(zs.read('word/document.xml')), styles_root=_read_styles(zs))
+        b=manifest(parse(zt.read('word/document.xml')), styles_root=_read_styles(zt))
     errors=[]
     if len(a)!=len(b):
         errors.append({'type':'REFERENCE_PARAGRAPH_COUNT_CHANGED','from':len(a),'to':len(b)})
@@ -143,8 +214,9 @@ def audit_view(source,target,view='clean'):
     # The source cannot have revisions. Compare with tracked accepted projection.
     from copy import deepcopy
     with ZipFile(source) as zs,ZipFile(target) as zt:
-        a=manifest(parse(zs.read('word/document.xml')))
+        a=manifest(parse(zs.read('word/document.xml')), styles_root=_read_styles(zs))
         rt=parse(zt.read('word/document.xml'))
+        t_styles=_read_styles(zt)
     for el in list(rt.iter(W+'del')):
         parent=el.getparent()
         if parent is not None:parent.remove(el)
@@ -154,7 +226,7 @@ def audit_view(source,target,view='clean'):
         ix=parent.index(el)
         for child in list(el):parent.insert(ix,deepcopy(child));ix+=1
         parent.remove(el)
-    b=manifest(rt)
+    b=manifest(rt, styles_root=t_styles)
     errors=[]
     if len(a)!=len(b):errors.append({'type':'PARAGRAPH_COUNT_CHANGED'})
     for src,dst in zip(a,b):

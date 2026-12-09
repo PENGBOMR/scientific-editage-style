@@ -1,0 +1,77 @@
+{
+  "schema": "style_ownership/1",
+  "schema_version": 1,
+  "_note": "VENDORED SHARED OWNERSHIP CONTRACT — canonical upstream: PENGBOMR/human-plain-scientific-writing/scripts/_shared/style_ownership.json. Invariant: every rule has exactly one 'absolute' owner.",
+  "modes": {
+    "absolute": "Enforce on full eligible manuscript prose.",
+    "delta": "Non-regression only: block newly introduced occurrences (after - before > 0, per aligned paragraph/span); pre-existing upstream hits emit INFO residual_upstream.",
+    "info": "Report telemetry/provenance only; never gate.",
+    "off": "Not evaluated by this stage."
+  },
+  "rules": {
+    "ai.buzzword": {
+      "stage1": "absolute",
+      "stage2": "delta"
+    },
+    "ai.em_dash_density": {
+      "stage1": "absolute",
+      "stage2": "delta"
+    },
+    "ai.coined_compound": {
+      "stage1": "absolute",
+      "stage2": "delta"
+    },
+    "prose.choppy_cadence": {
+      "stage1": "absolute",
+      "stage2": "delta"
+    },
+    "prose.noun_stack": {
+      "stage1": "absolute",
+      "stage2": "delta"
+    },
+    "prose.long_sentence_split": {
+      "stage1": "absolute",
+      "stage2": "delta"
+    },
+    "prose.section_parity": {
+      "stage1": "absolute",
+      "stage2": "delta"
+    },
+    "mech.spelling_dialect": {
+      "stage1": "info",
+      "stage2": "absolute"
+    },
+    "mech.compound_hyphenation": {
+      "stage1": "info",
+      "stage2": "absolute"
+    },
+    "editage.P001_P022": {
+      "stage1": "off",
+      "stage2": "absolute"
+    },
+    "journal.abstract_words": {
+      "stage1": "delta",
+      "stage2": "absolute"
+    },
+    "journal.citation_integrity": {
+      "stage1": "info",
+      "stage2": "absolute"
+    },
+    "journal.citation_placement": {
+      "stage1": "info",
+      "stage2": "absolute"
+    },
+    "journal.crossrefs": {
+      "stage1": "off",
+      "stage2": "absolute"
+    },
+    "journal.metadata_hygiene": {
+      "stage1": "off",
+      "stage2": "absolute"
+    },
+    "claim.strength_ladder": {
+      "stage1": "info",
+      "stage2": "absolute"
+    }
+  }
+}

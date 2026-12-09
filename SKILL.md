@@ -3,16 +3,23 @@ name: scientific-writing-v3-2
 description: "Pure scientific POLISHING & DOCX redlining skill (separate from drafting). Use for Editage-style word-boundary OOXML tracked changes (COARSE/FINE), citation-manager protection (Zotero/EndNote/NoteExpress), format preservation, manuscript auditing, and submission preparation on existing .docx scientific manuscripts. Do NOT trigger for drafting new sections from scratch or plain-English human-voice writing from Chinese notes/outlines—use human-plain-scientific-writing for writing."
 ---
 
-# Scientific Writing — V4.1 Unified Editage Word-Scale & Human-Scholar Decision System
+# Scientific Writing — V4.2.0 Unified Editage Word-Scale, Mechanical QA & Two-Stage Handoff System
 
 **Default: `COARSE` (粗润色 / L1 MICRO) + `STRICT` anti-AI review.** When the user requests **细润色 / 深度润色 / Editage风格润色**, use **`FINE` (细润色 / L2 IDIOMATIC)**.
 **Core Granularity Rule (`单词/短词组尺度`)**: Across 11 real Editage-edited manuscripts (7,277 `<w:del>` and 7,717 `<w:ins>` nodes), **98.0% of deletions and 99.0% of insertions are <= 5 words** (and ~78% are a single word). Therefore, both `COARSE` (`<= 6` words/op, soft sentence density `<= 0.25`) and `FINE` (`<= 10` words/op, soft sentence density `<= 0.45`) MUST apply tracked changes at the **Unicode-lossless word/short-phrase token boundary** via `scripts/micro_redline.py` (`word_level_opcodes` from `scripts/word_scale_policy.py`), **never** slicing mid-word (`c[arri->onduct]ed`) and **never** deleting and replacing whole sentences or paragraphs as a single block. **No change needed** is a valid outcome. `L3 DEEP` (structural reordering) is explicit opt-in only.
 
-Read first (compact V4.1 fast path — 3 core files): `references/citation_manager_protection_v2_2.md`, `references/v41_word_scale_index.md`, and `references/decision_framework_v3.md` (with `prompts/V41_ADDENDUM.md` for proposals JSON schema and word-scale checklist). Drill into `references/rule_book.md` by exact line range from `references/v41_word_scale_index.md`, and consult `reports/questionable_edits.md`, `references/corpus_grounded_style_spec_v2.md`, `references/anti_ai_review_v3.md`, and `references/v3_word_and_delivery.md` as needed. To search the 7,007 cleaned pure-Editage word-scale edits, 449 editor comments, and quarantined anti-rules (`P001–P016`), run `scripts/evidence_lookup.py <phrase> --atomic --comments`.
+**Two-Stage Handoff Contract (`human-plain-scientific-writing` V1.3.0 -> `scientific-editage-style` V4.2.0)**:
+- Stage 1 (`human-plain-scientific-writing` V1.3.0) owns **absolute** prose clarity (`ai.buzzword`, `ai.em_dash_density`, `ai.coined_compound`, `prose.choppy_cadence`, `prose.noun_stack`, `prose.long_sentence_split`, `prose.section_parity`), and emits a privacy-clean `stage1_handoff.json` via `--handoff-manifest`.
+- Stage 2 (`scientific-editage-style` V4.2.0) runs those prose/AI checks **delta-only** per `scripts/_shared/style_ownership.json` (pre-existing upstream hits emit non-gating `INFO residual_upstream`), and owns **absolute** mechanical QA (`mech.spelling_dialect`, `mech.compound_hyphenation`, `editage.P001_P022`, `journal.abstract_words`, `journal.citation_integrity`, `journal.citation_placement`, `journal.crossrefs`, `journal.metadata_hygiene`, `claim.strength_ladder`).
+- Standalone Stage 2 runs remain 100% backward compatible (reporting `stage1_handoff.status = "NOT_REQUESTED"`). For submission gating, pass `--stage1-handoff stage1_handoff.json --submission-gate` (or `--require-stage1`); absent, mismatched, or revision-pending handoffs block unless explicitly waived via `--waive-stage1 "<reason>"`.
+- In verified contract mode, Stage 2 enforces **`<= 2%` per-section hyphen-neutral drift** (`S1 -> S2`), **`<= 8%` cumulative parity** (`S0 -> S2`), **zero** newly introduced em dashes / high-severity AI tokens / escalated cadence streaks, and caps Stage 1 restructured locked sentences to `COARSE`.
+- **`MECH` proposal class**: verified mechanical spelling or compound-hyphenation edits (`<= 2` tokens, parity-neutral via `_shared.hyphen_neutral_word_count`) bypass semantic edit-density caps and neutralize `SCIENCE_SENSITIVE` ONLY on exact witnessed pairs (e.g., `modelled -> modeled`, `30 min records -> 30-min records`), while keeping raw numeric, operator, qualifier, citation, and format protections strictly intact.
 
-**Operational sequence**: read context → classify mode (`COARSE` vs `FINE`) → find concrete problems → write word-scale justified `proposals.json` (following `prompts/V41_ADDENDUM.md`) → run `scripts/editorial_gate.py` or `scripts/v3_pipeline.py --mode COARSE|FINE [--on-unsafe query]` → inspect `ACCEPT/REJECT/QUERY`, `ai_style_delta.json`, and `delivery_gate.json` → native Word word-boundary tracked + accepted clean → protected-science, citation, and format audits → render and visually inspect Word pages → deliver with structured `AUTHOR QUERY` items.
+Read first (compact V4.2 fast path — 3 core files): `references/citation_manager_protection_v2_2.md`, `references/v41_word_scale_index.md`, and `references/decision_framework_v3.md` (with `prompts/V41_ADDENDUM.md` for proposals JSON schema and word-scale checklist). Drill into `references/rule_book.md` by exact line range from `references/v41_word_scale_index.md`, and consult `reports/questionable_edits.md`, `references/corpus_grounded_style_spec_v2.md`, `references/anti_ai_review_v3.md`, `references/automation_checks.md`, and `references/v3_word_and_delivery.md` as needed. To search the 7,007 cleaned pure-Editage word-scale edits, 449 editor comments, and quarantined anti-rules (`P001–P022`), run `scripts/evidence_lookup.py <phrase> --atomic --comments`.
 
-**Safety & Bidirectional Calibration (`P001–P016` + V4.1 Injection Guards)**: do not escalate claims (`P014`, `associated -> caused`, `suggest -> prove`) OR timidly weaken author claims (`showed -> suggested`, adding hedges in `Results`); do not add `significantly` without a verified test (`P001`); do not introduce `between X–Y`, `from X–Y`, `between X to Y`, or `from X and Y` (`P013`), future tense on completed studies (`P002`), attribution shifts (`P004`), `etc. -> that is` (`P005`), deleted uncertainty definitions (`P006`), metric-class swaps (`P009`), deleted negative boundaries (`P012`), or mutated citation brackets (`P016`). Never inject AI buzzwords (`references/v41_word_scale_lexicon.json`), em dashes (`—`), stacked timid hedges, coined hyphenated compounds, concept quotes, or internal underscore codes into `after`. Do not replace established ecological en-dashes such as `C–N` or `0–100 cm`.
+**Operational sequence**: read context → run `scripts/audit_manuscript.py` (with `--stage1-handoff` / `--si-file` / `--dialect` / `--citation-placement` as applicable) → classify mode (`COARSE` vs `FINE`) → find concrete problems → write word-scale justified `proposals.json` (following `prompts/V41_ADDENDUM.md`) → run `scripts/editorial_gate.py` or `scripts/v3_pipeline.py --mode COARSE|FINE [--stage1-handoff s1.json] [--on-unsafe query]` → inspect `ACCEPT/REJECT/QUERY`, `ai_style_delta.json`, `stage1_regression.json`, and `delivery_gate.json` → native Word word-boundary tracked + accepted clean → protected-science, citation, and format audits → render and visually inspect Word pages → optionally run standalone `scripts/docx_metadata_scrub.py` on the final accepted clean copy (or Word `File -> Info -> Inspect Document`) → deliver with structured `AUTHOR QUERY` items.
+
+**Safety & Bidirectional Calibration (`P001–P022` + V4.2 Mechanical Guards)**: do not escalate claims (`P014`, `associated -> caused`, `suggest -> prove`) OR timidly weaken author claims (`showed -> suggested`, adding hedges in `Results`); do not add `significantly` without a verified test (`P001`); do not introduce `between X–Y`, `from X–Y`, `between X to Y`, or `from X and Y` (`P013`), future tense on completed studies (`P002`), attribution shifts (`P004`), `etc. -> that is` (`P005`), deleted uncertainty definitions (`P006`), metric-class swaps (`P009`), deleted negative boundaries (`P012`), or mutated citation brackets (`P016`). V4.2 adds hard guards **`P017`** (no sentence-boundary splits/merges in contract mode; any merge must pass `<= 28w` & `<= 16w` trailing-clause symmetry), **`P018`** (no noun-stack lengthening in contract mode), **`P019`** (blocks opposite-dialect spelling injection; queries on unresolved ties; neutralizes `SCIENCE_SENSITIVE` on verified dialect witnesses), **`P020`** (blocks hyphenating `open_always` domain terms, `-ly` adverbs, or non-attributive nouns), **`P021`** (blocks touching numeric citations or any single punctuation mark immediately adjacent to a citation; citation placement is **Author Query only**), and **`P022`** (blocks mutating `Fig.`/`Table`/`Supplementary` numbers or panel labels). Never inject AI buzzwords (`references/v41_word_scale_lexicon.json`), em dashes (`—`), stacked timid hedges, coined hyphenated compounds, concept quotes, or internal underscore codes into `after`. Do not replace established ecological en-dashes such as `C–N` or `0–100 cm`.
 
 
 
@@ -261,19 +268,30 @@ These preferences are defaults, not journal rules.
 
 When a manuscript file is available, use deterministic scripts for checks that do not require scientific judgment. See `references/automation_checks.md`.
 
-Default substantial-manuscript gate:
+Default substantial-manuscript gate (V4.2.0):
 
 ```bash
-python scripts/audit_manuscript.py manuscript.docx --profile profiles/projects/<manuscript-slug>.md
+python scripts/audit_manuscript.py manuscript.docx --profile profiles/projects/<manuscript-slug>.md [--stage1-handoff stage1_handoff.json --submission-gate] [--dialect auto|us|uk_oxford|uk_ise] [--citation-placement auto|before|after] [--si-file si.docx] [--blinded]
 ```
 
 Individual checks remain available:
 
 ```bash
 python scripts/check_placeholders.py manuscript.docx
-python scripts/check_citations.py manuscript.docx
+python scripts/check_citations.py manuscript.docx --citation-placement auto
+python scripts/check_citation_style.py manuscript.docx --citation-placement auto
+python scripts/check_spelling.py manuscript.docx --dialect auto
+python scripts/check_hyphenation.py manuscript.docx
+python scripts/check_crossrefs.py manuscript.docx --si-file si.docx
+python scripts/check_docx_metadata.py manuscript.docx [--blinded]
 python scripts/check_numbers.py manuscript.docx
 python scripts/count_words.py manuscript.docx
+```
+
+Standalone opt-in final metadata cleanup (NEVER run inside `v3_pipeline.py`; preserves `docProps/custom.xml` / `ZOTERO_PREF_*` by default; alternative: Word `File -> Info -> Inspect Document`):
+
+```bash
+python scripts/docx_metadata_scrub.py accepted_clean.docx --out submission_clean.docx --log metadata_scrub_log.json [--blinded] [--remove-suspect-stats]
 ```
 
 Rules:

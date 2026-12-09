@@ -38,6 +38,24 @@ required = [
     "scripts/count_words.py",
     "scripts/run_tests.py",
     "scripts/audit_manuscript.py",
+    "scripts/dialect_lexicon.py",
+    "scripts/check_spelling.py",
+    "scripts/check_hyphenation.py",
+    "scripts/check_citation_style.py",
+    "scripts/check_crossrefs.py",
+    "scripts/check_docx_metadata.py",
+    "scripts/docx_metadata_scrub.py",
+    "scripts/stage1_contract.py",
+    "scripts/_shared/__init__.py",
+    "scripts/_shared/manuscript_structure.py",
+    "scripts/_shared/cadence_metrics.py",
+    "scripts/_shared/shared_compounds.json",
+    "scripts/_shared/style_ownership.json",
+    "scripts/_shared/SHARED_MANIFEST.json",
+    "lexicons/dialect_pairs.json",
+    "tests/test_v42_mechanical.py",
+    ".gitattributes",
+    "VERSION",
     "CONTRIBUTING.md",
 ]
 
@@ -81,13 +99,40 @@ try:
 except Exception as e:
     errors.append(f"Invalid tests/acceptance_tests.json: {e}")
 
-# Syntax-compile deterministic scripts.
+# Syntax-compile deterministic scripts (including _shared/ and tests/).
+import ast
 import py_compile
-for py in (ROOT / "scripts").glob("*.py"):
+for py in list((ROOT / "scripts").glob("*.py")) + list((ROOT / "scripts" / "_shared").glob("*.py")) + list((ROOT / "tests").glob("*.py")):
     try:
         py_compile.compile(str(py), doraise=True)
     except Exception as e:
-        errors.append(f"Python compile failed for {py.name}: {e}")
+        errors.append(f"Python compile failed for {py.relative_to(ROOT)}: {e}")
+
+# Verify vendored scripts/_shared/ SHA-256 parity and stdlib-only AST invariant.
+sys.path.insert(0, str(ROOT / "scripts"))
+try:
+    from _shared import verify_shared_manifest, load_style_ownership, load_shared_compounds
+    sh_ok, sh_errs = verify_shared_manifest()
+    if not sh_ok:
+        for se in sh_errs:
+            errors.append(f"_shared manifest parity failed: {se}")
+    load_style_ownership()
+    load_shared_compounds()
+    stdlib_names = set(sys.stdlib_module_names)
+    for py in (ROOT / "scripts" / "_shared").glob("*.py"):
+        tree = ast.parse(py.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    top = alias.name.split(".")[0]
+                    if top not in stdlib_names:
+                        errors.append(f"_shared stdlib-only violation in {py.name}: import {top}")
+            elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                top = node.module.split(".")[0]
+                if top not in stdlib_names:
+                    errors.append(f"_shared stdlib-only violation in {py.name}: from {top}")
+except Exception as e:
+    errors.append(f"_shared validation failed: {e}")
 
 # Public-repo hygiene scan for obvious accidental local/private paths.
 for p in ROOT.rglob("*"):
